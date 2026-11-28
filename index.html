@@ -1,0 +1,902 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math-Shop Detective: Materi &amp; 8 Misi Kuis SPLTV Kelas 10</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Smooth interactive transitions for detective buttons and quiz choices */
+    .btn-detective {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-detective:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -6px rgba(245, 158, 11, 0.35);
+    }
+    .btn-detective:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .option-card {
+      transition: all 0.2s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateX(4px);
+      border-color: #f59e0b;
+      background-color: #1e293b;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.32s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Top Navigation & Status Header -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <button type="button" onclick="goToWelcome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 group-hover:bg-amber-500/30 transition">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base text-slate-100 block leading-tight">Math-Shop Detective</span>
+          <span class="text-[11px] sm:text-xs text-amber-400 font-medium">SPLTV &bull; Computational Thinking</span>
+        </div>
+      </button>
+
+      <!-- Utility Controls: Receipt Modal, Material Shortcut, and Live Score -->
+      <div class="flex items-center gap-2">
+        <button id="btn-header-material" type="button" onclick="goToMaterial()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+          <i class="fa-solid fa-book-open text-amber-400"></i>
+          <span>Materi</span>
+        </button>
+        <button id="btn-toggle-receipt" type="button" onclick="toggleReceiptModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-amber-400 transition">
+          <i class="fa-solid fa-receipt"></i>
+          <span>Struk</span>
+        </button>
+        <div id="score-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700">
+          <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+          <span class="text-xs sm:text-sm font-bold text-slate-100">Skor: <span id="live-score" class="text-amber-400">0</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Workspace -->
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: PEMBUKA MISI DETEKTIF                         -->
+    <!-- ========================================================= -->
+    <section id="screen-welcome" class="animate-fade-in">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="flex-1 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-wider uppercase mb-4">
+              <i class="fa-solid fa-shield-halved"></i>
+              Matematika Kelas 10 SMA/MA
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+              Math-Shop Detective: Bongkar Harga Misterius <span class="text-amber-400">SPLTV</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-6">
+              Sebagai detektif matematika, kamu akan mempelajari konsep dasar <strong class="text-amber-300">Sistem Persamaan Linear Tiga Variabel (SPLTV)</strong> dan <strong class="text-emerald-400">4 Pilar Computational Thinking</strong> (Dekomposisi, Abstraksi, Pengenalan Pola, Algoritma) sebelum menaklukkan <strong class="text-amber-300">8 misi kuis bertingkat</strong>.
+            </p>
+
+            <!-- Flow Overview -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-left">
+              <div class="bg-slate-800/75 border border-slate-700/75 rounded-xl p-3.5">
+                <i class="fa-solid fa-book-open text-amber-400 mb-1.5"></i>
+                <div class="text-[11px] text-slate-400 uppercase font-semibold">Langkah Awal</div>
+                <div class="text-sm font-bold text-slate-100">Materi SPLTV &amp; CT</div>
+              </div>
+              <div class="bg-slate-800/75 border border-slate-700/75 rounded-xl p-3.5">
+                <i class="fa-solid fa-magnifying-glass-dollar text-emerald-400 mb-1.5"></i>
+                <div class="text-[11px] text-slate-400 uppercase font-semibold">Misi Utama</div>
+                <div class="text-sm font-bold text-slate-100">8 Soal Kuis Interaktif</div>
+              </div>
+              <div class="bg-slate-800/75 border border-slate-700/75 rounded-xl p-3.5">
+                <i class="fa-solid fa-award text-amber-400 mb-1.5"></i>
+                <div class="text-[11px] text-slate-400 uppercase font-semibold">Penghargaan</div>
+                <div class="text-sm font-bold text-slate-100">Master Detective SPLTV</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <button type="button" onclick="goToMaterial()" class="btn-detective px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Mulai Belajar &amp; Bermain</span>
+              </button>
+              <button type="button" onclick="startQuiz()" class="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+                <span>Langsung ke 8 Kuis</span>
+                <i class="fa-solid fa-arrow-right text-amber-400"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Detective Notebook & Badge Card -->
+          <div class="w-full sm:w-72 bg-slate-800/90 border border-slate-700 rounded-2xl p-6 text-center flex flex-col items-center shadow-inner">
+            <div class="w-24 h-24 rounded-full bg-slate-900 border-2 border-amber-500/50 flex items-center justify-center mb-4 shadow-lg">
+              <i class="fa-solid fa-user-secret text-5xl text-amber-400"></i>
+            </div>
+            <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-book text-amber-400 text-sm"></i>
+              <span>Buku Catatan Kasus</span>
+            </h2>
+            <p class="text-xs text-slate-400 mb-4">Toko Alat Tulis &bull; 3 Variabel (x, y, z)</p>
+            <div class="w-full space-y-2 text-left text-xs">
+              <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="text-slate-200 font-medium">Dekomposisi</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="text-slate-200 font-medium">Abstraksi</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="text-slate-200 font-medium">Pengenalan Pola</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="text-slate-200 font-medium">Algoritma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 2: MATERI PENGANTAR SEBELUM KUIS                  -->
+    <!-- ========================================================= -->
+    <section id="screen-material" class="hidden animate-fade-in">
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">
+          <i class="fa-solid fa-book-open mr-1"></i> Materi Pengantar Sebelum Kuis
+        </span>
+        <span id="material-step-indicator" class="text-xs font-semibold text-slate-300 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">
+          Materi Awal 1 dari 2
+        </span>
+      </div>
+
+      <!-- Material Step Selector Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-900 border border-slate-800 rounded-xl mb-6">
+        <button id="tab-mat-1" type="button" onclick="switchMaterialTab(1)" class="py-2.5 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition bg-amber-500 text-slate-950">
+          Materi Awal 1: Konsep SPLTV &amp; Pemodelan
+        </button>
+        <button id="tab-mat-2" type="button" onclick="switchMaterialTab(2)" class="py-2.5 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800">
+          Materi Awal 2: Strategi CT &amp; Eliminasi-Substitusi
+        </button>
+      </div>
+
+      <!-- MATERI AWAL 1: Konsep SPLTV & Pemodelan -->
+      <div id="material-card-1" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Materi Awal 1 &bull; Konsep SPLTV &amp; Pemodelan</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+          Konsep SPLTV &amp; Pemodelan Matematika
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          <strong class="text-amber-400">Sistem Persamaan Linear Tiga Variabel (SPLTV)</strong> adalah himpunan tiga persamaan linear yang masing-masing memiliki tiga variabel berpangkat satu—misalnya <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">x</code>, <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">y</code>, dan <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">z</code>—yang saling berkaitan.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <!-- Struktur SPLTV -->
+          <div class="bg-slate-800/75 border border-slate-700 rounded-xl p-5">
+            <div class="flex items-center gap-2 text-amber-400 font-bold text-sm mb-3">
+              <i class="fa-solid fa-book"></i>
+              <span>Struktur Tiga Persamaan Linear</span>
+            </div>
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-4 font-mono text-xs sm:text-sm text-slate-200 space-y-1.5">
+              <div>Persamaan 1: a&#8321;x + b&#8321;y + c&#8321;z = d&#8321;</div>
+              <div>Persamaan 2: a&#8322;x + b&#8322;y + c&#8322;z = d&#8322;</div>
+              <div>Persamaan 3: a&#8323;x + b&#8323;y + c&#8323;z = d&#8323;</div>
+            </div>
+            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+              Setiap variabel (<strong>x</strong>, <strong>y</strong>, <strong>z</strong>) berpangkat satu dan melambangkan besaran yang dicari (misalnya harga satuan barang).
+            </p>
+          </div>
+
+          <!-- Contoh Pemodelan Wajib -->
+          <div class="bg-slate-800/75 border border-slate-700 rounded-xl p-5">
+            <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-3">
+              <i class="fa-solid fa-receipt"></i>
+              <span>Contoh Mengubah Kalimat Belanja</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mb-3">
+              Misalkan <strong>x</strong> = harga 1 buku, <strong>y</strong> = harga 1 pensil, dan <strong>z</strong> = harga 1 penghapus.
+            </p>
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-4 space-y-2">
+              <div class="text-xs text-slate-400">Kalimat Belanja:</div>
+              <div class="text-sm font-medium text-slate-100">"1 buku + 1 pensil + 1 penghapus = Rp6.000"</div>
+              <div class="border-t border-slate-800 my-2"></div>
+              <div class="text-xs text-emerald-400 font-semibold">Bentuk Persamaan Linear:</div>
+              <div class="text-lg sm:text-xl font-mono font-bold text-emerald-400">x + y + z = 6.000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800">
+          <button type="button" onclick="goToWelcome()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Halaman Awal</span>
+          </button>
+          <button type="button" onclick="switchMaterialTab(2)" class="btn-detective w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+            <span>Lanjut ke Materi Awal 2 (Strategi CT)</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- MATERI AWAL 2: Strategi CT & Eliminasi-Substitusi -->
+      <div id="material-card-2" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <i class="fa-solid fa-brain"></i>
+          <span>Materi Awal 2 &bull; Strategi CT &amp; Eliminasi-Substitusi</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+          4 Pilar Computational Thinking &amp; Alur Penyelesaian
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mb-6">
+          Pahami empat pilar berpikir komputasional berikut sebelum memulai 8 misi kuis detektif:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-cubes"></i>
+              </div>
+              <h3 class="text-lg font-bold text-amber-400">1. Dekomposisi</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Memecah tiap jenis barang menjadi variabel <strong>x, y, z</strong> dan menyusun data transaksi menjadi persamaan-persamaan terpisah.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-filter"></i>
+              </div>
+              <h3 class="text-lg font-bold text-amber-400">2. Abstraksi</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Mengambil jumlah barang &amp; harga yang relevan, serta mengabaikan detail tidak penting (seperti nama pembeli, warna sampul, dan suasana toko).
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </div>
+              <h3 class="text-lg font-bold text-emerald-400">3. Pengenalan Pola</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Mencari variabel berkoefisien sama atau kelipatan mudah agar pasangan persamaan dapat dikurangkan secara efisien.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-list-ol"></i>
+              </div>
+              <h3 class="text-lg font-bold text-emerald-400">4. Algoritma</h3>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Eliminasi jadi SPLDV &rarr; cari satu variabel &rarr; substitusi balik &rarr; verifikasi hasil ke persamaan lain.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800">
+          <button type="button" onclick="switchMaterialTab(1)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Materi Awal 1</span>
+          </button>
+          <button type="button" onclick="startQuiz()" class="btn-detective w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg">
+            <i class="fa-solid fa-play"></i>
+            <span>Mulai 8 Misi Kuis Detektif</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 3: 8 MISI KUIS INTERAKTIF (KASUS TOKO ALAT TULIS) -->
+    <!-- ========================================================= -->
+    <section id="screen-quiz" class="hidden animate-fade-in">
+      <!-- Mission Progress Header -->
+      <div class="mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2">
+          <span class="text-amber-400" id="mission-label">MISI 1 DARI 8</span>
+          <span class="text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full text-xs" id="ct-pillar-badge">
+            Dekomposisi &amp; Pemodelan
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300" style="width: 12.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Main Case File: Toko Alat Tulis -->
+      <div class="bg-slate-900/95 border border-amber-500/30 rounded-2xl p-4 mb-6 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-receipt"></i> Kasus Utama: Toko Alat Tulis
+          </span>
+          <span class="text-[11px] sm:text-xs text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-md font-mono">
+            x = Buku &bull; y = Pensil &bull; z = Penghapus
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-amber-300">Rina &bull; Persamaan (1)</div>
+            <div class="text-slate-200 mt-0.5">2 buku, 1 pensil, 1 penghapus = <strong>Rp14.000</strong></div>
+            <div class="text-xs font-mono text-emerald-400 mt-1">2x + y + z = 14.000</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-amber-300">Dimas &bull; Persamaan (2)</div>
+            <div class="text-slate-200 mt-0.5">1 buku, 2 pensil, 1 penghapus = <strong>Rp13.000</strong></div>
+            <div class="text-xs font-mono text-emerald-400 mt-1">x + 2y + z = 13.000</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-amber-300">Sinta &bull; Persamaan (3)</div>
+            <div class="text-slate-200 mt-0.5">1 buku, 1 pensil, 2 penghapus = <strong>Rp12.000</strong></div>
+            <div class="text-xs font-mono text-emerald-400 mt-1">x + y + 2z = 12.000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div id="question-clue-box" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-amber-300 font-mono">
+        </div>
+
+        <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-white leading-snug mb-6">
+          Memuat misi...
+        </h2>
+
+        <!-- Choices A, B, C -->
+        <div id="options-container" class="space-y-3"></div>
+
+        <!-- Instant Feedback & CT/SPLTV Explanation -->
+        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="text-xl mt-0.5 shrink-0"></div>
+            <div class="flex-1">
+              <h3 id="feedback-title" class="font-bold text-base sm:text-lg mb-1"></h3>
+              <p id="feedback-explanation" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls Below Card -->
+        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+          <button id="btn-prev-question" type="button" onclick="prevQuestion()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span id="prev-btn-text">Kembali ke Materi</span>
+          </button>
+
+          <button id="btn-next-question" type="button" onclick="nextQuestion()" class="hidden btn-detective w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg">
+            <span id="next-btn-text">Lanjut ke Misi Berikutnya</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 4: LENCANA MASTER DETECTIVE & REFLEKSI 4 PILAR CT   -->
+    <!-- ========================================================= -->
+    <section id="screen-result" class="hidden animate-fade-in">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-center shadow-2xl">
+        <div class="w-24 h-24 mx-auto rounded-full bg-slate-800 border-2 border-amber-400 flex items-center justify-center mb-5 shadow-lg">
+          <i id="result-badge-icon" class="fa-solid fa-award text-5xl text-amber-400"></i>
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-400 mb-2">
+          MISI SELESAI &bull; LENCANA PENGHARGAAN
+        </p>
+        <h2 id="result-rank-title" class="text-3xl sm:text-4xl font-bold text-white mb-3">
+          Master Detective SPLTV
+        </h2>
+        <p id="result-subtitle" class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-6">
+          Hebat! Kamu telah menuntaskan 8 misi kuis SPLTV pada kasus Toko Alat Tulis. Mari diskusikan hasil analisis dan strategi tercepat bersama teman sekelas!
+        </p>
+
+        <!-- Score & Solution Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400 mb-1">Skor Akhir</div>
+            <div id="final-score-value" class="text-2xl sm:text-3xl font-bold text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400 mb-1">Jawaban Benar</div>
+            <div id="final-correct-count" class="text-2xl sm:text-3xl font-bold text-emerald-400">0/8</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400 mb-1">Temuan Harga Satuan</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-100 mt-1">
+              x = Rp4.250 &bull; y = Rp3.250 &bull; z = Rp2.250
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 CT Pillars Recap -->
+        <div class="text-left bg-slate-950/75 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-8">
+          <h3 class="text-base sm:text-lg font-bold text-amber-400 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-compass-drafting"></i>
+            <span>Rangkuman &amp; Refleksi 4 Pilar Computational Thinking</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <strong class="text-amber-300 block mb-1">1. Dekomposisi</strong>
+              <span class="text-slate-300">Memecah belanja Rina, Dimas, dan Sinta ke variabel buku (x), pensil (y), dan penghapus (z) dalam tiga persamaan linear.</span>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <strong class="text-amber-300 block mb-1">2. Abstraksi</strong>
+              <span class="text-slate-300">Menyaring jumlah barang &amp; total rupiah, lalu mengabaikan detail tidak penting seperti nama pembeli dan warna sampul.</span>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <strong class="text-emerald-400 block mb-1">3. Pengenalan Pola</strong>
+              <span class="text-slate-300">Mengenali koefisien sama (+1z pada persamaan 1 &amp; 2, serta x pada persamaan 2 &amp; 3) agar mudah dieliminasi.</span>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <strong class="text-emerald-400 block mb-1">4. Algoritma</strong>
+              <span class="text-slate-300">Mengikuti urutan eliminasi menjadi selisih variabel, substitusi (4y = 13.000 &rarr; y = 3.250), substitusi balik, dan verifikasi (Rp12.000).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Replay & Material Actions -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button type="button" onclick="goToMaterial()" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-book-open text-amber-400"></i>
+            <span>Kaji Ulang Materi Awal</span>
+          </button>
+          <button type="button" onclick="startQuiz()" class="btn-detective px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Main Lagi 8 Misi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Berkas Struk Toko Alat Tulis -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+          <i class="fa-solid fa-receipt"></i> Berkas Bukti Toko Alat Tulis
+        </h3>
+        <button type="button" onclick="toggleReceiptModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-amber-300 mb-1">Variabel:</div>
+          <p class="text-slate-300">x = Buku &bull; y = Pensil &bull; z = Penghapus</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5 font-mono">
+          <div class="text-slate-200">(1) 2x + y + z = 14.000 &mdash; Rina</div>
+          <div class="text-slate-200">(2) x + 2y + z = 13.000 &mdash; Dimas</div>
+          <div class="text-slate-200">(3) x + y + 2z = 12.000 &mdash; Sinta</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleReceiptModal()" class="mt-5 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+        Tutup Berkas
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 8 Misi Kuis Pilihan Ganda (A, B, C) dengan kunci jawaban bervariasi:
+     * Soal 1 -> B | Soal 2 -> C | Soal 3 -> B | Soal 4 -> A
+     * Soal 5 -> C | Soal 6 -> B | Soal 7 -> A | Soal 8 -> C
+     */
+    const quizData = [
+      {
+        pillar: "Dekomposisi & Pemodelan",
+        clue: "Rina: 2 buku, 1 pensil, 1 penghapus = Rp14.000 (x = buku, y = pensil, z = penghapus)",
+        question: "Misi 1: Model persamaan linear tiga variabel yang tepat untuk belanja Rina adalah...",
+        options: [
+          { label: "A", text: "x + 2y + z = 14.000", correct: false },
+          { label: "B", text: "2x + y + z = 14.000", correct: true },
+          { label: "C", text: "2x + 2y + 2z = 14.000", correct: false }
+        ],
+        explanation: "Tepat (Opsi B)! Pada tahap Dekomposisi, 2 buku menjadi 2x, 1 pensil menjadi y, dan 1 penghapus menjadi z dengan total Rp14.000, sehingga modelnya 2x + y + z = 14.000."
+      },
+      {
+        pillar: "Pilar Abstraksi",
+        clue: "Kasus: Rina, Dimas, dan Sinta berbelanja di toko alat tulis",
+        question: "Misi 2: Pada tahap Abstraksi terhadap struk belanja, informasi manakah yang diabaikan karena tidak memengaruhi perhitungan?",
+        options: [
+          { label: "A", text: "Jumlah barang & total harga", correct: false },
+          { label: "B", text: "Nilai variabel x, y, dan z", correct: false },
+          { label: "C", text: "Nama pembeli, warna sampul, & suasana toko", correct: true }
+        ],
+        explanation: "Benar (Opsi C)! Abstraksi menyaring jumlah barang dan harga yang penting, lalu mengabaikan detail cerita seperti nama pembeli, warna sampul, dan suasana toko."
+      },
+      {
+        pillar: "Pengenalan Pola",
+        clue: "Persamaan (1): 2x + y + z = 14.000  |  Persamaan (2): x + 2y + z = 13.000",
+        question: "Misi 3: Melalui Pengenalan Pola, variabel mana yang paling mudah dieliminasi terlebih dahulu antara Persamaan (1) dan Persamaan (2)?",
+        options: [
+          { label: "A", text: "Variabel x karena koefisiennya 2 dan 1", correct: false },
+          { label: "B", text: "Variabel z karena koefisiennya sama yaitu +1z", correct: true },
+          { label: "C", text: "Variabel y karena paling mahal", correct: false }
+        ],
+        explanation: "Tepat (Opsi B)! Kedua persamaan memiliki suku +z dengan koefisien sama (+1z), sehingga langsung tereliminasi (z - z = 0) saat dikurangkan."
+      },
+      {
+        pillar: "Algoritma: Eliminasi 1",
+        clue: "(2x + y + z = 14.000) dikurangi (x + 2y + z = 13.000)",
+        question: "Misi 4: Berapakah hasil pengurangan Persamaan (1) dikurangi Persamaan (2)?",
+        options: [
+          { label: "A", text: "x - y = 1.000", correct: true },
+          { label: "B", text: "3x + 3y = 27.000", correct: false },
+          { label: "C", text: "x + y + z = 1.000", correct: false }
+        ],
+        explanation: "Akurat (Opsi A)! (2x - x) + (y - 2y) + (z - z) = 14.000 - 13.000 menghasilkan x - y = 1.000 (atau x = y + 1.000)."
+      },
+      {
+        pillar: "Algoritma: Eliminasi 2",
+        clue: "Persamaan (2): x + 2y + z = 13.000 dikurangi Persamaan (3): x + y + 2z = 12.000",
+        question: "Misi 5: Berapakah hasil pengurangan Persamaan (2) dikurangi Persamaan (3)?",
+        options: [
+          { label: "A", text: "y + z = 1.000", correct: false },
+          { label: "B", text: "2x + 3y = 25.000", correct: false },
+          { label: "C", text: "y - z = 1.000", correct: true }
+        ],
+        explanation: "Mantap (Opsi C)! (x - x) + (2y - y) + (z - 2z) = 13.000 - 12.000 menghasilkan y - z = 1.000 (atau z = y - 1.000)."
+      },
+      {
+        pillar: "Algoritma: Substitusi",
+        clue: "Substitusikan x = y + 1.000 dan z = y - 1.000 ke x + 2y + z = 13.000  ->  4y = 13.000",
+        question: "Misi 6: Jika 4y = 13.000, berapakah nilai y yang diperoleh?",
+        options: [
+          { label: "A", text: "Rp2.500", correct: false },
+          { label: "B", text: "Rp3.250", correct: true },
+          { label: "C", text: "Rp4.000", correct: false }
+        ],
+        explanation: "Benar (Opsi B)! Dari (y + 1.000) + 2y + (y - 1.000) = 13.000 didapat 4y = 13.000, maka y = 13.000 : 4 = Rp3.250."
+      },
+      {
+        pillar: "Algoritma: Substitusi Balik",
+        clue: "Gunakan y = Rp3.250 pada hubungan x = y + 1.000 dan z = y - 1.000",
+        question: "Misi 7: Setelah nilai y = Rp3.250 ditemukan, berapakah harga satuan x dan z?",
+        options: [
+          { label: "A", text: "x = Rp4.250 dan z = Rp2.250", correct: true },
+          { label: "B", text: "x = Rp2.250 dan z = Rp4.250", correct: false },
+          { label: "C", text: "x = Rp3.250 dan z = Rp3.250", correct: false }
+        ],
+        explanation: "Tepat (Opsi A)! x = 3.250 + 1.000 = Rp4.250 dan z = 3.250 - 1.000 = Rp2.250."
+      },
+      {
+        pillar: "Algoritma: Verifikasi",
+        clue: "Uji x = 4.250, y = 3.250, z = 2.250 ke Persamaan (3): x + y + 2z = 12.000",
+        question: "Misi 8: Bagaimana hasil pembuktian/verifikasi nilai x = 4.250, y = 3.250, dan z = 2.250 pada persamaan ketiga x + y + 2z = 12.000?",
+        options: [
+          { label: "A", text: "Tidak sesuai karena hasilnya Rp14.000", correct: false },
+          { label: "B", text: "Tidak sesuai karena z harus bernilai Rp0", correct: false },
+          { label: "C", text: "Sesuai dan terbukti Rp12.000", correct: true }
+        ],
+        explanation: "Sempurna (Opsi C)! 4.250 + 3.250 + 2(2.250) = 7.500 + 4.500 = Rp12.000. Hasilnya sesuai dan terbukti valid pada persamaan ketiga!"
+      }
+    ];
+
+    // Track user answers per index so back/forth navigation preserves state safely
+    let currentQuestionIndex = 0;
+    let userSelections = new Array(quizData.length).fill(null);
+
+    function hideAllScreens() {
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-material').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+    }
+
+    function setHeaderControls(mode) {
+      const matBtn = document.getElementById('btn-header-material');
+      const receiptBtn = document.getElementById('btn-toggle-receipt');
+      const scoreBadge = document.getElementById('score-badge');
+
+      matBtn.classList.add('hidden');
+      matBtn.classList.remove('sm:inline-flex');
+      receiptBtn.classList.add('hidden');
+      receiptBtn.classList.remove('inline-flex');
+      scoreBadge.classList.add('hidden');
+      scoreBadge.classList.remove('inline-flex');
+
+      if (mode === 'quiz') {
+        matBtn.classList.remove('hidden');
+        matBtn.classList.add('sm:inline-flex');
+        receiptBtn.classList.remove('hidden');
+        receiptBtn.classList.add('inline-flex');
+        scoreBadge.classList.remove('hidden');
+        scoreBadge.classList.add('inline-flex');
+      } else if (mode === 'result') {
+        scoreBadge.classList.remove('hidden');
+        scoreBadge.classList.add('inline-flex');
+      }
+    }
+
+    function goToWelcome() {
+      hideAllScreens();
+      setHeaderControls('welcome');
+      document.getElementById('screen-welcome').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToMaterial() {
+      hideAllScreens();
+      setHeaderControls('material');
+      document.getElementById('screen-material').classList.remove('hidden');
+      switchMaterialTab(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMaterialTab(step) {
+      const tab1 = document.getElementById('tab-mat-1');
+      const tab2 = document.getElementById('tab-mat-2');
+      const card1 = document.getElementById('material-card-1');
+      const card2 = document.getElementById('material-card-2');
+      const indicator = document.getElementById('material-step-indicator');
+
+      if (step === 1) {
+        tab1.className = "py-2.5 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition bg-amber-500 text-slate-950";
+        tab2.className = "py-2.5 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800";
+        card1.classList.remove('hidden');
+        card2.classList.add('hidden');
+        indicator.textContent = "Materi Awal 1 dari 2";
+      } else {
+        tab2.className = "py-2.5 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition bg-amber-500 text-slate-950";
+        tab1.className = "py-2.5 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition text-slate-300 hover:bg-slate-800";
+        card2.classList.remove('hidden');
+        card1.classList.add('hidden');
+        indicator.textContent = "Materi Awal 2 dari 2";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      userSelections = new Array(quizData.length).fill(null);
+      updateScoreDisplay();
+
+      hideAllScreens();
+      setHeaderControls('quiz');
+      document.getElementById('screen-quiz').classList.remove('hidden');
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getCorrectCount() {
+      return userSelections.reduce((acc, selIdx, qIdx) => {
+        if (selIdx !== null && quizData[qIdx].options[selIdx].correct) {
+          return acc + 1;
+        }
+        return acc;
+      }, 0);
+    }
+
+    function updateScoreDisplay() {
+      const correctCount = getCorrectCount();
+      const score = Math.round((correctCount / quizData.length) * 100);
+      document.getElementById('live-score').textContent = score;
+    }
+
+    function renderQuestion() {
+      const q = quizData[currentQuestionIndex];
+      const savedSelection = userSelections[currentQuestionIndex];
+
+      document.getElementById('mission-label').textContent = `MISI ${currentQuestionIndex + 1} DARI ${quizData.length}`;
+      document.getElementById('ct-pillar-badge').textContent = q.pillar;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
+
+      const clueBox = document.getElementById('question-clue-box');
+      if (q.clue) {
+        clueBox.textContent = q.clue;
+        clueBox.classList.remove('hidden');
+      } else {
+        clueBox.classList.add('hidden');
+      }
+
+      document.getElementById('question-text').textContent = q.question;
+
+      // Update Previous button label
+      const prevBtnText = document.getElementById('prev-btn-text');
+      prevBtnText.textContent = currentQuestionIndex === 0
+        ? 'Kembali ke Materi'
+        : `Misi Sebelumnya (Misi ${currentQuestionIndex})`;
+
+      // Render A, B, C choices
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card w-full text-left p-4 rounded-xl bg-slate-950/75 border-2 border-slate-800 flex items-center gap-3.5 focus:outline-none';
+        btn.onclick = () => handleAnswer(idx);
+
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 font-display font-bold text-amber-400 flex items-center justify-center shrink-0">
+            ${opt.label}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-100 flex-1">${opt.text}</span>
+          <span class="status-icon text-lg"></span>
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Reset or restore feedback state
+      const feedbackBox = document.getElementById('feedback-box');
+      const nextBtn = document.getElementById('btn-next-question');
+      feedbackBox.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+
+      if (savedSelection !== null) {
+        applyAnswerVisuals(savedSelection);
+      }
+    }
+
+    function handleAnswer(selectedIndex) {
+      userSelections[currentQuestionIndex] = selectedIndex;
+      updateScoreDisplay();
+      applyAnswerVisuals(selectedIndex);
+    }
+
+    function applyAnswerVisuals(selectedIndex) {
+      const q = quizData[currentQuestionIndex];
+      const isCorrect = q.options[selectedIndex].correct;
+      const allButtons = document.querySelectorAll('#options-container button');
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('opacity-50', 'border-emerald-500', 'bg-emerald-500/15', 'border-red-500', 'bg-red-500/15');
+        btn.classList.add('border-slate-800', 'bg-slate-950/75');
+        const iconSpan = btn.querySelector('.status-icon');
+        iconSpan.innerHTML = '';
+
+        if (q.options[idx].correct) {
+          btn.classList.remove('border-slate-800', 'bg-slate-950/75');
+          btn.classList.add('border-emerald-500', 'bg-emerald-500/15');
+          iconSpan.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+        } else if (idx === selectedIndex) {
+          btn.classList.remove('border-slate-800', 'bg-slate-950/75');
+          btn.classList.add('border-red-500', 'bg-red-500/15');
+          iconSpan.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-400"></i>';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+
+      feedbackBox.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-500/10', 'border-red-500/40', 'bg-red-500/10');
+
+      if (isCorrect) {
+        feedbackBox.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+        feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+        feedbackTitle.textContent = 'Benar! Langkah Detektif Tepat';
+        feedbackTitle.className = 'font-bold text-base sm:text-lg mb-1 text-emerald-400';
+      } else {
+        feedbackBox.classList.add('border-red-500/40', 'bg-red-500/10');
+        feedbackIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-400"></i>';
+        feedbackTitle.textContent = 'Coba Lagi! Analisis Langkah Berikut';
+        feedbackTitle.className = 'font-bold text-base sm:text-lg mb-1 text-red-400';
+      }
+
+      feedbackExplanation.textContent = q.explanation;
+
+      const nextBtn = document.getElementById('btn-next-question');
+      const nextBtnText = document.getElementById('next-btn-text');
+      nextBtnText.textContent = currentQuestionIndex === quizData.length - 1
+        ? 'Lihat Lencana Master Detective'
+        : 'Lanjut ke Misi Berikutnya';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        goToMaterial();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < quizData.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      hideAllScreens();
+      setHeaderControls('result');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      const correctCount = getCorrectCount();
+      const finalScore = Math.round((correctCount / quizData.length) * 100);
+
+      document.getElementById('final-score-value').textContent = finalScore;
+      document.getElementById('final-correct-count').textContent = `${correctCount}/${quizData.length}`;
+
+      const rankTitle = document.getElementById('result-rank-title');
+      const subtitle = document.getElementById('result-subtitle');
+      const badgeIcon = document.getElementById('result-badge-icon');
+
+      if (correctCount >= 7) {
+        rankTitle.textContent = "Master Detective SPLTV";
+        subtitle.textContent = "Luar biasa! Kamu berhasil membongkar harga barang di Toko Alat Tulis (x = Rp4.250, y = Rp3.250, z = Rp2.250) dan menguasai 4 pilar Computational Thinking. Ayo diskusikan strategi tercepat di kelas!";
+        badgeIcon.className = "fa-solid fa-award text-5xl text-amber-400";
+      } else if (correctCount >= 5) {
+        rankTitle.textContent = "Master Detective SPLTV (Tingkat Mahir)";
+        subtitle.textContent = "Bagus sekali! Kamu sudah memahami alur eliminasi dan substitusi SPLTV. Yuk diskusikan langkah yang masih perlu diperkuat bersama kelompok belajarmu!";
+        badgeIcon.className = "fa-solid fa-medal text-5xl text-emerald-400";
+      } else {
+        rankTitle.textContent = "Master Detective SPLTV (Dalam Pelatihan)";
+        subtitle.textContent = "Semangat! Tinjau kembali Materi Awal dan tiap langkah pengurangan persamaan SPLTV lalu coba mainkan lagi 8 misi ini.";
+        badgeIcon.className = "fa-solid fa-magnifying-glass text-5xl text-amber-300";
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleReceiptModal() {
+      document.getElementById('receipt-modal').classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
+```
